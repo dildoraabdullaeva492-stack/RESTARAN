@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasturxon — Milliy taomlar restorani</title>
+    <meta name="description"
+        content="Dasturxon — milliy taomlar restorani: menyu, stol band qilish va onlayn buyurtma.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23A0673A%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2720%27 fill=%27%23FFF6E8%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2712%27 fill=%27%23F4D9B6%27/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-loading">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <radialGradient id="gPlate" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#fffdf8" />
+                <stop offset="1" stop-color="#efe0c4" />
+            </radialGradient>
+            <radialGradient id="gBroth" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#f0b24c" />
+                <stop offset="1" stop-color="#cf7f27" />
+            </radialGradient>
+            <radialGradient id="gTea" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#d98d3a" />
+                <stop offset="1" stop-color="#8f4416" />
+            </radialGradient>
+            <radialGradient id="gHoney" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#f6c457" />
+                <stop offset="1" stop-color="#d98b25" />
+            </radialGradient>
+            <radialGradient id="gRice" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#f6dc90" />
+                <stop offset="1" stop-color="#dfaa48" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <div class="loader" id="loader">
+        <div class="loader__center">
+            <div class="loader__lid"><i></i></div>
+            <div class="loader__word">
+                <span>D</span><span>A</span><span>S</span><span>T</span><span>U</span><span>R</span><span>X</span><span>O</span><span>N</span>
+            </div>
+            <div class="loader__bar"><i id="loaderBar"></i></div>
+            <div class="loader__num"><span id="loaderNum">0</span></div>
+        </div>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <header class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="#top" class="brand" aria-label="Dasturxon"><span class="brand__mark"><i></i></span><span
+                    class="brand__name">DASTURXON</span></a>
+            <nav class="nav__links" id="navLinks">
+                <a href="#menu">Menyu</a>
+                <a href="#builder">Dasturxon yoying</a>
+                <a href="#special">Oshpaz tanlovi</a>
+                <a href="#road">Taom yo'li</a>
+                <a href="#reserve">Stol band qilish</a>
+                <a href="#faq">Savollar</a>
+            </nav>
+            <div class="nav__icons">
+                <a href="#reserve" class="btn btn--cta btn--sm nav__cta">Stol band qilish</a>
+                <button class="icon-btn" id="cartBtn" aria-label="Savat"><svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l-1.2 12H6.2z" />
+                        <path d="M9 8V6.5a3 3 0 016 0V8" />
+                    </svg><b id="cartCount">0</b></button>
+                <button class="burger" id="burger" aria-label="Menyu"><i></i><i></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <section class="story" id="story">
+            <div class="story__stick" id="storyStick">
+                <div class="story__bg" aria-hidden="true"></div>
+
+                <h1 class="story__word" id="storyWord" aria-label="Dasturxon"><span class="sw"><b>D</b></span><span
+                        class="sw"><b>A</b></span><span class="sw"><b>S</b></span><span class="sw"><b>T</b></span><span
+                        class="sw"><b>U</b></span><span class="sw"><b>R</b></span><span class="sw"><b>X</b></span><span
+                        class="sw"><b>O</b></span><span class="sw"><b>N</b></span></h1>
+
+                <div class="stage" id="stage">
+                    <div class="stage__orbit" id="orbit"></div>
+                    <div class="stage__plate" id="plateWrap">
+                        <div class="plate__shadow"></div>
+                        <div class="plate__rot" id="plateRot"></div>
+                        <div class="steam" id="steam"><i></i><i></i><i></i></div>
+                        <div class="cloche" id="cloche"><span class="cloche__ring"></span><span
+                                class="cloche__shine"></span><span class="cloche__knob"></span></div>
+                    </div>
+                    <div class="wheel" id="wheel"></div>
+                </div>
+
+                <div class="story__caption" id="storyCaption">
+                    <span class="open" id="openNow"></span>
+                    <small>Bugungi tanlov</small>
+                    <b>Samarqand<br>to'y oshi</b>
+                </div>
+                <a href="#menu" class="story__pill" id="storyPill">Menyuni ko'rish <span>→</span></a>
+                <div class="story__hint" id="storyHint"><i></i>qopqoqni ochish uchun pastga suring</div>
+                <div class="story__fade" id="storyFade"></div>
+            </div>
+        </section>
+
+        <section class="section section--cream" id="menu">
+            <div class="wrap">
+                <div class="head head--row reveal">
+                    <div><span class="chapter">Menyu</span>
+                        <h2>Bugungi <em>dasturxon</em></h2>
+                    </div>
+                    <div class="tabs" id="menuTabs"></div>
+                </div>
+                <div class="menu__tools reveal">
+                    <label class="search"><svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-4-4" />
+                        </svg><input type="text" id="menuSearch" placeholder="Taom qidirish..."
+                            aria-label="Taom qidirish"></label>
+                    <div class="tabs" id="menuFlags"></div>
+                </div>
+                <div class="dishes" id="dishGrid"></div>
+                <p class="menu__empty" id="menuEmpty" hidden>Hech narsa topilmadi. Boshqa so'z yoki filtrni sinab
+                    ko'ring.</p>
+            </div>
+        </section>
+
+        <section class="marquee" aria-hidden="true">
+            <div class="marquee__track">
+                <span>Tandirdan yangi</span><i>✦</i><span>Ko'mirda pishgan</span><i>✦</i><span>Katta oilaga katta
+                    dasturxon</span><i>✦</i><span>Issiq non, issiq muomala</span><i>✦</i>
+                <span>Tandirdan yangi</span><i>✦</i><span>Ko'mirda pishgan</span><i>✦</i><span>Katta oilaga katta
+                    dasturxon</span><i>✦</i><span>Issiq non, issiq muomala</span><i>✦</i>
+            </div>
+        </section>
+
+        <section class="section section--card builder" id="builder">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="chapter">Dasturxon yoying</span>
+                    <h2>Necha kishisiz? <em>Biz hisoblaymiz</em></h2>
+                    <p>Mehmonlar sonini tanlang. Stol ustida mos taomlar paydo bo'ladi, narxi ham darhol ko'rinadi.</p>
+                </div>
+                <div class="bld reveal">
+                    <div class="bld__table">
+                        <div class="bt" id="bTable"></div>
+                    </div>
+                    <div class="bld__panel">
+                        <div class="bld__field"><label>Mehmonlar soni <b id="bGuestVal">4</b></label><input type="range"
+                                id="bGuests" min="1" max="12" value="4"></div>
+                        <div class="bld__field"><label>Ishtaha</label>
+                            <div class="chips" id="bApp"></div>
+                        </div>
+                        <ul class="bld__list" id="bList"></ul>
+                        <div class="bld__sum">
+                            <div><small>Jami</small><b id="bTotal">0 so'm</b></div>
+                            <div><small>Bir kishiga</small><b id="bPer">0 so'm</b></div>
+                        </div>
+                        <button class="btn btn--cta btn--block" id="bAdd">Hammasini savatga</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--ink special" id="special">
+            <div class="wrap">
+                <div class="special__grid">
+                    <div class="special__art reveal">
+                        <div class="special__ring"></div>
+                        <div class="special__plate" id="specialPlate"></div>
+                        <span class="special__tag">Oshpaz tanlovi</span>
+                    </div>
+                    <div class="special__body reveal" style="--d:.2s">
+                        <span class="chapter chapter--c">Haftaning taomi</span>
+                        <h2>Qazon <em>osh</em></h2>
+                        <p>Dalada, ko'mir olovida, katta qozonda 4 soat dimlanadi. Guruch har donasi alohida, sabzi esa
+                            shirin va yumshoq. Faqat dam olish kunlari.</p>
+                        <div class="promo"><span>Bugungi aksiya</span>
+                            <p>Qazon osh bilan issiq tandir non sovg'a</p><b id="promoTime">00:00:00</b>
+                        </div>
+                        <div class="special__stats">
+                            <div><b data-count="4">0</b><small>soat dimlanadi</small></div>
+                            <div><b data-count="12">0</b><small>xil ziravor</small></div>
+                            <div><b data-count="1800">0</b><small>porsiya bu oy</small></div>
+                        </div>
+                        <div class="special__bars">
+                            <div><span>Mazasi</span><i style="--w:98%"></i></div>
+                            <div><span>Hidi</span><i style="--w:94%"></i></div>
+                            <div><span>To'yimli</span><i style="--w:100%"></i></div>
+                        </div>
+                        <div class="special__cta">
+                            <button class="btn btn--cta" id="specialAdd">Savatga — 92 000 so'm</button>
+                            <a href="#reserve" class="btn btn--line">Stol band qilish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--cream road" id="road">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="chapter">Taom yo'li</span>
+                    <h2>Bozordan <em>dasturxongacha</em></h2>
+                    <p>Har bir taom to'rt bekatdan o'tadi. Chiziq bo'ylab pastga suring.</p>
+                </div>
+                <div class="road__box" id="roadBox">
+                    <div class="road__line"><i id="roadFill"></i><span class="road__dot" id="roadDot"></span></div>
+                    <ol class="road__steps">
+                        <li class="road__step"><span class="road__no">01</span>
+                            <h3>Ertalabki bozor</h3>
+                            <p>Sabzi, piyoz va go'sht har kuni soat 5 da fermerlardan to'g'ridan-to'g'ri olinadi.</p>
+                        </li>
+                        <li class="road__step"><span class="road__no">02</span>
+                            <h3>Oshpaz qo'li</h3>
+                            <p>Hamma narsa qo'lda to'g'raladi. Mashina emas, tajriba aniq o'lchaydi.</p>
+                        </li>
+                        <li class="road__step"><span class="road__no">03</span>
+                            <h3>Olov va tandir</h3>
+                            <p>Ko'mir va saksovul bilan pishiriladi. Hidi ko'chagacha chiqadi.</p>
+                        </li>
+                        <li class="road__step"><span class="road__no">04</span>
+                            <h3>Sizning dasturxoningiz</h3>
+                            <p>Taom issiq holda, non bilan va tabassum bilan yetkaziladi.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--card" id="reserve">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="chapter">Stol band qilish</span>
+                    <h2>Joyingiz <em>tayyor turadi</em></h2>
+                    <p>Kun, vaqt va mehmonlar sonini tanlang, so'ng zal xaritasidan stolni belgilang.</p>
+                </div>
+                <div class="rsv reveal">
+                    <div class="rsv__form">
+                        <div class="rsv__field"><label>Kun</label>
+                            <div class="chips" id="rsvDays"></div>
+                        </div>
+                        <div class="rsv__field"><label>Vaqt</label>
+                            <div class="chips" id="rsvTimes"></div>
+                        </div>
+                        <div class="rsv__field"><label>Mehmonlar</label>
+                            <div class="stepper"><button id="gMinus" aria-label="Kamaytirish">−</button><b
+                                    id="gVal">2</b><button id="gPlus" aria-label="Ko'paytirish">+</button></div>
+                        </div>
+                        <div class="rsv__row">
+                            <input type="text" id="rsvName" placeholder="Ismingiz" aria-label="Ism">
+                            <input type="tel" id="rsvPhone" placeholder="+998 __ ___ __ __" aria-label="Telefon">
+                        </div>
+                        <p class="rsv__sum" id="rsvSum">Stolni xaritadan tanlang.</p>
+                        <button class="btn btn--cta btn--block" id="rsvGo">Band qilish</button>
+                        <small class="rsv__ok" id="rsvOk"></small>
+                    </div>
+                    <div class="rsv__plan">
+                        <div class="plan" id="plan"></div>
+                        <div class="legend"><span><i class="l-free"></i>Bo'sh</span><span><i
+                                    class="l-busy"></i>Band</span><span><i class="l-sel"></i>Tanlandi</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--cream" id="team">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="chapter">Jamoa</span>
+                    <h2>Dasturxon <em>ortidagi</em> odamlar</h2>
+                </div>
+                <div class="team">
+                    <figure class="member reveal">
+                        <div class="member__img"><img src="images/t1.jpg" data-i="t1" alt="Shef-oshpaz"></div>
+                        <figcaption><b>Jasur Karimov</b><small>Bosh oshpaz</small></figcaption>
+                    </figure>
+                    <figure class="member reveal" style="--d:.15s">
+                        <div class="member__img"><img src="images/t2.jpg" data-i="t2" alt="Sous-shef"></div>
+                        <figcaption><b>Nilufar Aliyeva</b><small>Shirinliklar ustasi</small></figcaption>
+                    </figure>
+                    <figure class="member reveal" style="--d:.3s">
+                        <div class="member__img"><img src="images/t3.jpg" data-i="t3" alt="Menejer"></div>
+                        <figcaption><b>Bobur Rahimov</b><small>Zal menejeri</small></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--card" id="reviews">
+            <div class="wrap">
+                <div class="head reveal"><span class="chapter">Fikrlar</span>
+                    <h2>Mehmonlar <em>nima</em> deydi</h2>
+                </div>
+                <div class="reviews" id="reviewsGrid">
+                    <figure class="review reveal">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>Bunchalik mazali osh yemagan edim. Stolni oldindan band qildim, hammasi tayyor
+                            turdi.</blockquote>
+                        <figcaption><span class="av"><img src="images/r1.jpg" data-i="r1" alt="Madina K."></span>
+                            <div><b>Madina K.</b><small>Toshkent</small></div>
+                        </figcaption>
+                    </figure>
+                    <figure class="review reveal" style="--d:.15s">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>Oilaviy kechki ovqat uchun eng yaxshi joy. Bolalarga shirinliklari ayniqsa yoqdi.
+                        </blockquote>
+                        <figcaption><span class="av"><img src="images/r2.jpg" data-i="r2" alt="Sardor A."></span>
+                            <div><b>Sardor A.</b><small>Namangan</small></div>
+                        </figcaption>
+                    </figure>
+                    <figure class="review reveal" style="--d:.3s">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>Yetkazib berish tez va taom hali issiq keldi. Kabobning hidi ajoyib edi.
+                        </blockquote>
+                        <figcaption><span class="av"><img src="images/r3.jpg" data-i="r3" alt="Dilbar R."></span>
+                            <div><b>Dilbar R.</b><small>Samarqand</small></div>
+                        </figcaption>
+                    </figure>
+                </div>
+                <form class="rform reveal" id="rform">
+                    <h3>Fikringizni qoldiring</h3>
+                    <div class="rform__row">
+                        <input type="text" id="rfName" placeholder="Ismingiz" aria-label="Ism">
+                        <div class="rate" id="rfRate"><button type="button" data-v="1">★</button><button type="button"
+                                data-v="2">★</button><button type="button" data-v="3">★</button><button type="button"
+                                data-v="4">★</button><button type="button" data-v="5">★</button></div>
+                    </div>
+                    <textarea id="rfText" rows="3" placeholder="Taom va xizmat haqida yozing..."
+                        aria-label="Fikr"></textarea>
+                    <div class="rform__foot"><button class="btn btn--cta" type="submit">Yuborish</button><small
+                            id="rfOk"></small></div>
+                </form>
+            </div>
+        </section>
+
+        <section class="section section--cream" id="faq">
+            <div class="wrap wrap--narrow">
+                <div class="head reveal"><span class="chapter">Savollar</span>
+                    <h2>Ko'p so'raladigan <em>savollar</em></h2>
+                </div>
+                <div class="faq">
+                    <div class="faq__item reveal"><button class="faq__q">Stolni qancha oldin band qilish
+                            kerak?<i></i></button>
+                        <div class="faq__a">
+                            <p>Odatdagi kunlarda 2 soat oldin yetarli. Dam olish kunlari va katta guruhlar uchun bir kun
+                                oldin yozilgan ma'qul.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item reveal"><button class="faq__q">Yetkazib berish bormi?<i></i></button>
+                        <div class="faq__a">
+                            <p>Ha, shahar bo'ylab 45 daqiqada yetkazamiz. 200 000 so'mdan yuqori buyurtmalar uchun
+                                yetkazib berish bepul.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item reveal"><button class="faq__q">Katta bayram va to'ylar uchun buyurtma
+                            olasizmi?<i></i></button>
+                        <div class="faq__a">
+                            <p>Ha, 20 kishidan 300 kishigacha. Menyu oldindan kelishiladi va tatib ko'riladi.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item reveal"><button class="faq__q">Qanday to'lov turlari bor?<i></i></button>
+                        <div class="faq__a">
+                            <p>Naqd pul, bank kartasi va Click yoki Payme orqali to'lash mumkin. Yetkazib berishda ham
+                                karta bilan to'lash qulay.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer__cta">
+                <h2>Bugun kechqurun <em>dasturxon</em> yoyamizmi?</h2>
+                <a href="#reserve" class="btn btn--cream">Stol band qilish</a>
+            </div>
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="#top" class="brand brand--light"><span class="brand__mark"><i></i></span><span
+                            class="brand__name">DASTURXON</span></a>
+                    <p>Milliy taomlar restorani. Issiq taom, qulay stol va tez yetkazib berish.</p>
+                </div>
+                <div class="footer__col">
+                    <h5>Menyu</h5><a href="#menu">Taomlar</a><a href="#special">Oshpaz tanlovi</a><a href="#road">Taom
+                        yo'li</a>
+                </div>
+                <div class="footer__col">
+                    <h5>Xizmat</h5><a href="#reserve">Stol band qilish</a><a href="#team">Jamoa</a><a
+                        href="#faq">Savollar</a>
+                </div>
+                <div class="footer__col">
+                    <h5>Aloqa</h5><a href="#">salom@dasturxon.uz</a><a href="#">+998 95 481 57 74</a><a
+                        href="#">Toshkent, Amir Temur ko'chasi 12</a><a href="#">Har kuni 10:00 — 23:00</a>
+                </div>
+            </div>
+            <div class="footer__giant" aria-hidden="true">DASTURXON</div>
+            <div class="footer__bottom"><span>© 2026 Dasturxon. Barcha huquqlar himoyalangan.</span><a href="#top"
+                    class="to-top">Tepaga ↑</a></div>
+        </div>
+    </footer>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+        <div class="drawer__back" id="drawerBack"></div>
+        <aside class="drawer__panel">
+            <div class="drawer__head">
+                <h3>Savat</h3><button class="drawer__x" id="drawerX" aria-label="Yopish">×</button>
+            </div>
+            <ul class="drawer__list" id="cartList"></ul>
+            <p class="drawer__empty" id="cartEmpty">Savat bo'sh. Menyudan taom tanlang.</p>
+            <div class="drawer__foot">
+                <div class="drawer__total"><span>Jami</span><b id="cartTotal">0 so'm</b></div>
+                <button class="btn btn--cta btn--block" id="checkoutBtn">Buyurtma berish</button>
+                <small class="drawer__ok" id="checkoutOk"></small>
+            </div>
+        </aside>
+    </div>
+
+    <div class="modal" id="dishModal" aria-hidden="true">
+        <div class="modal__back" id="dmBack"></div>
+        <div class="modal__panel dm">
+            <button class="drawer__x dm__x" id="dmX" aria-label="Yopish">×</button>
+            <div class="dm__art" id="dmArt"></div>
+            <div class="dm__body">
+                <span class="chapter" id="dmCat"></span>
+                <h3 id="dmName"></h3>
+                <p id="dmDesc"></p>
+                <div class="dm__meta" id="dmMeta"></div>
+                <h5>Tarkibi</h5>
+                <div class="dm__ing" id="dmIng"></div>
+                <div class="dm__foot">
+                    <div class="stepper"><button id="dmMinus" aria-label="Kamaytirish">−</button><b
+                            id="dmQ">1</b><button id="dmPlus" aria-label="Ko'paytirish">+</button></div>
+                    <button class="btn btn--cta" id="dmAdd">Savatga</button>
+                    <button class="dm__fav" id="dmFav" aria-label="Sevimli">♥</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fab">
+        <a href="https://t.me/aliyevone" class="fab__btn fab__btn--alt" aria-label="Telegram" target="_blank"
+            rel="noopener"><svg viewBox="0 0 24 24">
+                <path d="M21 4L3 11l6 2 2 6 3-4 5 4z" />
+                <path d="M9 13l8-6" />
+            </svg></a>
+        <a href="tel:+998954815774" class="fab__btn" aria-label="Qo'ng'iroq qilish"><svg viewBox="0 0 24 24">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+            </svg></a>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
